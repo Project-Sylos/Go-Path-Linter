@@ -145,6 +145,44 @@ func TestCleanWithoutSiblings_Unchanged(t *testing.T) {
 	}
 }
 
+func TestCleanWithSiblings_CaseInsensitiveWindows(t *testing.T) {
+	l, err := gpl.NewWithWindowsCompat(gpl.Windows, "docs/Extra space", false,
+		gpl.WithAutoValidate(false),
+		gpl.WithSiblings([]string{"Extra Space"}),
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = l.Clean()
+	if err == nil {
+		t.Fatal("expected case-insensitive sibling collision on Windows")
+	}
+	var ve *issue.ValidationError
+	if !errors.As(err, &ve) {
+		t.Fatalf("expected ValidationError, got %v", err)
+	}
+	if len(ve.Issues) != 1 || ve.Issues[0].Category != issue.CategorySiblingCollision {
+		t.Fatalf("expected SiblingCollision, got %#v", ve.Issues)
+	}
+}
+
+func TestCleanWithSiblings_CaseSensitiveLinux(t *testing.T) {
+	l, err := gpl.NewWithWindowsCompat(gpl.Linux, "docs/Extra space", false,
+		gpl.WithAutoValidate(false),
+		gpl.WithSiblings([]string{"Extra Space"}),
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cleaned, err := l.Clean()
+	if err != nil {
+		t.Fatalf("Linux must keep case-sensitive siblings unique: %v", err)
+	}
+	if cleaned != "docs/Extra space" {
+		t.Fatalf("got %q", cleaned)
+	}
+}
+
 func TestCleanWithSiblings_RaiseErrorsFalse(t *testing.T) {
 	rs := stripInvalidCharsRules()
 	l, err := gpl.NewWithRules(rs, "docs/file*name.txt",

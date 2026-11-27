@@ -6,15 +6,16 @@ import "codeberg.org/Sylos/go-path-linter/pkg/check"
 type Option func(*options)
 
 type options struct {
-	autoClean           bool
-	autoValidate        bool
-	raiseErrors         bool
-	relative            *bool // nil means use RuleSet default
-	fileAdded           bool
-	separator           *string // nil means use RuleSet default
-	siblings            []string // sibling basenames for collision detection during Clean
-	disallowPartRemoval bool
-	parentPathLen       int // joined length of omitted ancestor parts
+	autoClean                 bool
+	autoValidate              bool
+	raiseErrors               bool
+	relative                  *bool // nil means use RuleSet default
+	fileAdded                 bool
+	separator                 *string // nil means use RuleSet default
+	siblings                  []string // sibling basenames for collision detection during Clean
+	disallowPartRemoval       bool
+	parentPathLen             int // joined length of omitted ancestor parts
+	caseInsensitiveSiblings   bool
 }
 
 func defaultOptions() options {
@@ -86,6 +87,14 @@ func WithParentPathLen(n int) Option {
 			n = 0
 		}
 		o.parentPathLen = n
+	}
+}
+
+// WithCaseInsensitiveSiblings treats sibling basename collisions as case-insensitive
+// (Windows / OneDrive / SharePoint and soft Windows-compat overlays).
+func WithCaseInsensitiveSiblings(enabled bool) Option {
+	return func(o *options) {
+		o.caseInsensitiveSiblings = enabled
 	}
 }
 

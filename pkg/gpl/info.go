@@ -26,6 +26,7 @@ func InfoFor(t Target) Info {
 		return Info{
 			ID:          "linux",
 			DisplayName: "Linux",
+			DocsURL:     "https://man7.org/linux/man-pages/man7/pathname.7.html",
 		}
 	case Dropbox:
 		return Info{
@@ -37,31 +38,31 @@ func InfoFor(t Target) Info {
 		return Info{
 			ID:          "box",
 			DisplayName: "Box",
-			DocsURL:     "https://support.box.com/hc/en-us/articles/360043696410-File-and-folder-name-restrictions",
+			DocsURL:     "https://support.box.com/hc/en-us/articles/360044196773-Troubleshooting-Uploads-to-Box",
 		}
 	case Egnyte:
 		return Info{
 			ID:          "egnyte",
 			DisplayName: "Egnyte",
-			DocsURL:     "https://helpdesk.egnyte.com/hc/en-us/articles/201637704-File-and-Folder-Name-Restrictions",
+			DocsURL:     "https://helpdesk.egnyte.com/hc/en-us/articles/201637074-Unsupported-Characters-and-File-Types",
 		}
 	case OneDrive:
 		return Info{
 			ID:          "onedrive",
 			DisplayName: "OneDrive",
-			DocsURL:     "https://support.microsoft.com/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb94e041e1e1",
+			DocsURL:     "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
 		}
 	case SharePoint:
 		return Info{
 			ID:          "sharepoint",
 			DisplayName: "SharePoint",
-			DocsURL:     "https://support.microsoft.com/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb94e041e1e1",
+			DocsURL:     "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
 		}
 	case ShareFile:
 		return Info{
 			ID:          "sharefile",
 			DisplayName: "ShareFile",
-			DocsURL:     "https://docs.sharefile.com/en-us/sharefile/admin/configure/advanced-preferences/file-and-folder-name-restrictions.html",
+			DocsURL:     "https://docs.sharefile.com/en-us/sharefile/sharefile-app/sharefile-for-windows/restricted-special-characters.html",
 		}
 	default:
 		return Info{ID: string(t), DisplayName: string(t)}

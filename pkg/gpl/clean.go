@@ -2,10 +2,19 @@ package gpl
 
 import (
 	"fmt"
+	"strings"
 
 	"codeberg.org/Sylos/go-path-linter/pkg/check"
 	"codeberg.org/Sylos/go-path-linter/pkg/issue"
 )
+
+// SiblingNamesEqual reports whether two basenames collide under the given comparison mode.
+func SiblingNamesEqual(a, b string, caseInsensitive bool) bool {
+	if caseInsensitive {
+		return strings.EqualFold(a, b)
+	}
+	return a == b
+}
 
 // Clean applies RuleSet cleaners, updates parts, and returns the cleaned path.
 // Empty parts are removed during cleaning unless WithDisallowPartRemoval is set.
@@ -69,15 +78,18 @@ func (l *PathLinter) checkSiblingCollision(originalBasename string) *issue.Issue
 	}
 	cleanedBasename := l.parts[len(l.parts)-1]
 	partIndex := len(l.parts) - 1
+	fold := l.opts.caseInsensitiveSiblings
 
 	for _, sibling := range l.opts.siblings {
+		// Exclude this node's own original basename entry only (exact); case
+		// variants of other siblings must still collide under fold.
 		if sibling == originalBasename {
 			continue
 		}
-		if cleanedBasename == sibling {
+		if SiblingNamesEqual(cleanedBasename, sibling, fold) {
 			return siblingCollisionIssue(partIndex, cleanedBasename, sibling)
 		}
-		if cleanedSibling := l.cleanBasename(sibling); cleanedBasename == cleanedSibling {
+		if cleanedSibling := l.cleanBasename(sibling); SiblingNamesEqual(cleanedBasename, cleanedSibling, fold) {
 			return siblingCollisionIssue(partIndex, cleanedBasename, sibling)
 		}
 	}

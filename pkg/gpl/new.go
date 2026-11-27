@@ -62,6 +62,17 @@ func SoftWindowsCompatTarget(t Target) bool {
 	}
 }
 
+// CaseInsensitiveSiblingTarget reports whether t treats sibling basename collisions
+// as case-insensitive (Windows NTFS semantics and Microsoft cloud sync).
+func CaseInsensitiveSiblingTarget(t Target) bool {
+	switch t {
+	case Windows, OneDrive, SharePoint:
+		return true
+	default:
+		return false
+	}
+}
+
 // RulesFor returns the RuleSet for a built-in target.
 // When windowsCompat is true and the target is a soft cloud (Dropbox/Box/Egnyte/ShareFile),
 // Windows desktop-sync advisory checkers are included.
@@ -104,10 +115,15 @@ func RulesFor(t Target, windowsCompat bool) (check.RuleSet, error) {
 
 // NewWithWindowsCompat creates a PathLinter for a built-in target, optionally applying
 // Windows desktop-sync overlays on soft cloud destinations.
+// When the target is Windows-like or windowsCompat is enabled, sibling collision
+// checks use case-insensitive equality unless WithCaseInsensitiveSiblings overrides.
 func NewWithWindowsCompat(t Target, path string, windowsCompat bool, opts ...Option) (*PathLinter, error) {
 	rs, err := RulesFor(t, windowsCompat)
 	if err != nil {
 		return nil, err
+	}
+	if CaseInsensitiveSiblingTarget(t) || windowsCompat {
+		opts = append([]Option{WithCaseInsensitiveSiblings(true)}, opts...)
 	}
 	l, err := NewWithRules(rs, path, opts...)
 	if err != nil {
