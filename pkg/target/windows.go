@@ -1,6 +1,6 @@
 package target
 
-import "codeberg.org/Sylos/go-path-linter/pkg/check"
+import "github.com/Project-Sylos/Go-Path-Linter/pkg/check"
 
 // Windows reserved device names (matched case-insensitively, base name only).
 var windowsReserved = []string{

@@ -1,6 +1,6 @@
 package target
 
-import "codeberg.org/Sylos/go-path-linter/pkg/check"
+import "github.com/Project-Sylos/Go-Path-Linter/pkg/check"
 
 // Box returns hard Box naming restrictions (trailing spaces are Windows-sync extras).
 func Box() check.RuleSet {

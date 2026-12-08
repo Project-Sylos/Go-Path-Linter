@@ -3,7 +3,7 @@ package check
 import (
 	"fmt"
 
-	"codeberg.org/Sylos/go-path-linter/pkg/issue"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/issue"
 )
 
 // ComponentLength rejects parts longer than Max runes (bytes for ASCII-heavy paths;

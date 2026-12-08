@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"codeberg.org/Sylos/go-path-linter/pkg/check"
-	"codeberg.org/Sylos/go-path-linter/pkg/issue"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/check"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/issue"
 )
 
 // PathLinter holds path parts, options, and issue/action logs for one lint session.

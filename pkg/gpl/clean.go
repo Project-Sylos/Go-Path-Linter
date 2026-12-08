@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"codeberg.org/Sylos/go-path-linter/pkg/check"
-	"codeberg.org/Sylos/go-path-linter/pkg/issue"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/check"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/issue"
 )
 
 // SiblingNamesEqual reports whether two basenames collide under the given comparison mode.

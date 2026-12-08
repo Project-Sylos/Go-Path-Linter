@@ -1,6 +1,6 @@
 package target
 
-import "codeberg.org/Sylos/go-path-linter/pkg/check"
+import "github.com/Project-Sylos/Go-Path-Linter/pkg/check"
 
 // ShareFile returns hard ShareFile naming restrictions (no Windows trailing trim by default).
 func ShareFile() check.RuleSet {

@@ -6,7 +6,7 @@ package check
 import (
 	"strings"
 
-	"codeberg.org/Sylos/go-path-linter/pkg/issue"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/issue"
 )
 
 // CheckContext carries path-wide facts needed by checkers during a run.

@@ -4,9 +4,9 @@ import (
 	"errors"
 	"testing"
 
-	"codeberg.org/Sylos/go-path-linter/pkg/check"
-	"codeberg.org/Sylos/go-path-linter/pkg/gpl"
-	"codeberg.org/Sylos/go-path-linter/pkg/issue"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/check"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/gpl"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/issue"
 )
 
 func stripInvalidCharsRules() check.RuleSet {

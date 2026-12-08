@@ -1,6 +1,6 @@
 package target
 
-import "codeberg.org/Sylos/go-path-linter/pkg/check"
+import "github.com/Project-Sylos/Go-Path-Linter/pkg/check"
 
 // OneDrive reserved / restricted segment names.
 var oneDriveReserved = []string{

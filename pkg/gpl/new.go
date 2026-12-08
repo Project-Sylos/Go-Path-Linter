@@ -3,8 +3,8 @@ package gpl
 import (
 	"fmt"
 
-	"codeberg.org/Sylos/go-path-linter/pkg/check"
-	"codeberg.org/Sylos/go-path-linter/pkg/target"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/check"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/target"
 )
 
 // Target identifies a built-in platform RuleSet.

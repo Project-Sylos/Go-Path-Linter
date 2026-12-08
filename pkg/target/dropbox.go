@@ -1,6 +1,6 @@
 package target
 
-import "codeberg.org/Sylos/go-path-linter/pkg/check"
+import "github.com/Project-Sylos/Go-Path-Linter/pkg/check"
 
 // Dropbox returns hard Dropbox naming restrictions only.
 // Trailing dots/spaces and "not recommended" Windows-sync characters are omitted;

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"unicode"
 
-	"codeberg.org/Sylos/go-path-linter/pkg/issue"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/issue"
 )
 
 // CleanMode controls how invalid characters are repaired.

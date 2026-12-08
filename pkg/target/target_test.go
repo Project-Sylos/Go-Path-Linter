@@ -3,8 +3,8 @@ package target
 import (
 	"testing"
 
-	"codeberg.org/Sylos/go-path-linter/pkg/check"
-	"codeberg.org/Sylos/go-path-linter/pkg/issue"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/check"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/issue"
 )
 
 func TestTargetsNonEmpty(t *testing.T) {

@@ -1,6 +1,6 @@
 package gpl
 
-import "codeberg.org/Sylos/go-path-linter/pkg/check"
+import "github.com/Project-Sylos/Go-Path-Linter/pkg/check"
 
 // Option configures a PathLinter at construction time.
 type Option func(*options)

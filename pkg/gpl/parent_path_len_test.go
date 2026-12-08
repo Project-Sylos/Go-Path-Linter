@@ -3,7 +3,7 @@ package gpl
 import (
 	"testing"
 
-	"codeberg.org/Sylos/go-path-linter/pkg/check"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/check"
 )
 
 func TestSeedParentPathLen_pathLength(t *testing.T) {

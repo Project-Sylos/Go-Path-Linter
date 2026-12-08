@@ -5,7 +5,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"codeberg.org/Sylos/go-path-linter/pkg/issue"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/issue"
 )
 
 // FormatInvalidChars spaces out found runes for UI display (e.g. "< > *").

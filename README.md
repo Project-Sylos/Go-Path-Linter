@@ -5,7 +5,7 @@ MIT-licensed Go library for validating and cleaning file path strings against OS
 ## Install
 
 ```bash
-go get codeberg.org/Sylos/go-path-linter
+go get github.com/Project-Sylos/Go-Path-Linter
 ```
 
 ## Packages
@@ -29,8 +29,8 @@ import (
 	"fmt"
 	"log"
 
-	"codeberg.org/Sylos/go-path-linter/pkg/gpl"
-	"codeberg.org/Sylos/go-path-linter/pkg/issue"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/gpl"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/issue"
 )
 
 func main() {
@@ -102,8 +102,8 @@ Targets share the same checkers. Wire your own:
 
 ```go
 import (
-	"codeberg.org/Sylos/go-path-linter/pkg/check"
-	"codeberg.org/Sylos/go-path-linter/pkg/gpl"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/check"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/gpl"
 )
 
 rs := check.RuleSet{Separator: "/"}.WithRuleChecks(

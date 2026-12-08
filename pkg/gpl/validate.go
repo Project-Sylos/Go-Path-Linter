@@ -1,8 +1,8 @@
 package gpl
 
 import (
-	"codeberg.org/Sylos/go-path-linter/pkg/check"
-	"codeberg.org/Sylos/go-path-linter/pkg/issue"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/check"
+	"github.com/Project-Sylos/Go-Path-Linter/pkg/issue"
 )
 
 // Validate runs all RuleSet checkers. Findings are always stored on Log.
